@@ -1,16 +1,16 @@
 Package: MATH4753F25HaydenW
 Type: Package
-Title: What the Package Does (Title Case)
+Title: Hayden's MATH 4753 Functions
 Version: 0.1.0
 Authors@R: c(
     person(
-      "Jane", "Doe",
-      email = "jane@example.com",
+      "Hayden", "Wolfe",
+      email = "hayden.wolfe@ou.edu",
       role = c("aut", "cre")
     )
   )
-Description: More about what it does (maybe more than one line).
-    Continuation lines should be indented.
-License: What license is it under?
+Description: Functions used in labs and assignments for the course
+License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
+RoxygenNote: 7.3.2
