@@ -1,0 +1,70 @@
+---
+title: "Birthday"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Birthday}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753F25HaydenW)
+```
+The above code reads in my custom R package that contains the "birthday" 
+function. 
+
+# 1) Mathematical derivation
+Let $A$ be the probability of at least 2 people sharing a birthday in a group of 
+size $n$. As such, $A^C$ is the event that all people in the group of size $n$
+have different birthdays. $A^C$ can be derived from the following math:
+
+$P(A^C)=\frac{365\times 364\times \cdots \times (365-n+1)}{365^n}$
+
+As such, the probability $A$, that at least 2 people share a birthday in a 
+group of size $n$, can be found with the following equation: 
+
+$P(A)=1-P(A^C)=1-\frac{365\times 364\times \cdots \times (365-n+1)}{365^n}$
+
+
+# 2) Using `lfactorial` and `lchoose`
+$P(A^C)$ can be calculated using `lfactorial` and `lchoose` by performing some
+manipulations on the equations above: 
+
+$P(A^C)=\frac{365\times 364\times \cdots \times (365-n+1)}{365^n}$
+
+Take the `log` of both sides:
+
+$\log{P(A^C)}=\log{(365\times 364\times \cdots \times (365-n+1))}-n\log{365}$
+
+Evaluate:
+
+$\log{P(A^C)}=\log{n!}+\log{choose(365,n)}-n\log{365}$
+
+$=lfactorial(n)+lchoose(365,n)-n\log{365}$
+
+
+# 3) R code
+Armed with the `lfactorial` and `lchoose` functions, we can easily implement
+this equation in R to find the probability that at least 2 people in a group 
+of 20 to 25 people share a birthday:
+
+```{r}
+x=20:25
+1 - exp(lchoose(365,x) + lfactorial(x) - x*log(365))
+```
+
+
+# 4) R package
+With the R code from section 3 added to a `birthday` function in my custom R
+package, we can easily call the function to abstract the code:
+```{r}
+x=20:25
+birthday(x)
+```
