@@ -1,0 +1,79 @@
+---
+title: "What the package does"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{What the package does}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r setup}
+library(MATH4753F25HaydenW)
+```
+
+# Introduction
+
+The `MATH4753F25HaydenW` is a collection of functions, data, and vignettes that
+I made for the MATH 4753 Applied Statistical Methods course throughout the Fall 
+2025 semester.  
+
+In this vignette, I'll demonstrate some of the functions we created. 
+
+# birthday.R
+
+This is a really fun function, and one whose concepts we discussed in detail in
+class. The user inputs a vector of integers, and the function returns the 
+probability that a group of each size of the inputted integers has people who
+share a birthday. 
+
+## `birthday` example
+
+```{r}
+birthday(20:24)
+```
+
+
+# myboot2.R
+
+Another fun function that we talked about in lecture, the `myboot2` function 
+runs a bootstrapping and outputs some pertinent information.  
+
+## `myboot2` example
+
+We'll save the output to a function so it doesn't output a massive list. This 
+example also demonstrates the use of the `fire` dataset:
+
+```{r}
+myboot2_ex = myboot2(x=fire$DAMAGE)
+```
+
+
+# mysum.R
+
+The `mysum()` function is a basic one, but could come in handy if you forget the
+`summary` command:
+
+## `mysum` example
+
+```{r}
+mysum(1:10)
+```
+
+
+# myncurve.R
+
+`myncurve` is a cool function that plots a normalized curve and shows some
+important info.
+
+## `myncurve` example
+
+```{r}
+myncurve(mu=10,sigma=5, a=6)
+```
